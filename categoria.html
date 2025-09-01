@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filmes</title>
+  <link rel="stylesheet" href="categorias.css">
+</head>
+<body>
+  <header class="nav">
+    <img src="img/logo.webp" alt="Logo" class="logo">
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="maisinformaçao.html">Planos</a>
+      <a href="minha-lista.html">Minha Lista</a>
+      <a href="categoria.html" class="active">categorias</a>
+    </nav>
+  </header>
+
+  <main class="pagamento">
+    <h1>Filmes</h1>
+    <p>Explore os filmes disponíveis por gênero.</p>
+
+    
+    <div class="filtros">
+      <button data-genre="all" class="active">Todos</button>
+      <button data-genre="acao">Ação</button>
+      <button data-genre="aventura">Aventura</button>
+      <button data-genre="terror">Terror</button>
+      <button data-genre="suspense">Suspense</button>
+      <button data-genre="comedia">Comédia</button>
+    </div>
+
+    <div class="lista-cards">
+      <div class="card-item" data-genre="acao">
+        <img src="img/vingadores.webp" alt="Avengers">
+        <p>Avengers</p>
+      </div>
+      <div class="card-item" data-genre="aventura">
+        <img src="img/jurassic.webp" alt="Jurassic Park">
+        <p>Jurassic Park</p>
+      </div>
+      <div class="card-item" data-genre="suspense">
+        <img src="img/inception.webp" alt="Inception">
+        <p>Inception</p>
+      </div>
+      <div class="card-item" data-genre="terror">
+        <img src="img/it.webp" alt="It">
+        <p>It</p>
+      </div>
+      <div class="card-item" data-genre="comedia">
+        <img src="img/deadpool.webp" alt="Deadpool">
+        <p>Deadpool</p>
+      </div>
+      <div class="card-item" data-genre="aventura">
+        <img src="img/inter.webp" alt="Interstellar">
+        <p>Interstellar</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.filtros button');
+    const cards = document.querySelectorAll('.card-item');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const genre = button.getAttribute('data-genre');
+
+        cards.forEach(card => {
+          if(genre === 'all' || card.dataset.genre === genre) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
